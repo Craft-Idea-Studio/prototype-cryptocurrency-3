@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Compliance &amp; Transparency | Nexora Digital Assets</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Hanken+Grotesk:wght@600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+        .glass-card {
+            background: rgba(26, 29, 30, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(44, 48, 50, 0.5);
+        }
+        .glow-border:hover {
+            border-color: #abd600;
+            box-shadow: 0 0 15px rgba(171, 214, 0, 0.15);
+        }
+        .step-line::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 100%;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, #abd600 0%, transparent 100%);
+            z-index: -1;
+        }
+        @media (max-width: 768px) {
+            .step-line::after { display: none; }
+        }
+        body {
+            background-color: #0A0C0D;
+            color: #e2e2e3;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#abd600",
+                    "tertiary-fixed-dim": "#00e383",
+                    "primary-container": "#c3f400",
+                    "on-tertiary-fixed-variant": "#00522c",
+                    "on-primary-fixed-variant": "#3c4d00",
+                    "on-surface-variant": "#c4c9ac",
+                    "tertiary-container": "#5bffa1",
+                    "on-tertiary-fixed": "#00210e",
+                    "on-error": "#690005",
+                    "primary-fixed": "#c3f400",
+                    "outline-variant": "#444933",
+                    "inverse-surface": "#e2e2e3",
+                    "tertiary": "#ffffff",
+                    "error": "#ffb4ab",
+                    "on-secondary-fixed": "#221b00",
+                    "on-error-container": "#ffdad6",
+                    "inverse-primary": "#506600",
+                    "secondary-container": "#ffdb3c",
+                    "primary": "#ffffff",
+                    "on-secondary-container": "#725f00",
+                    "surface-bright": "#38393a",
+                    "on-primary": "#283500",
+                    "error-container": "#93000a",
+                    "surface-container-high": "#282a2b",
+                    "on-secondary": "#3a3000",
+                    "surface-container": "#1e2021",
+                    "on-primary-fixed": "#161e00",
+                    "surface": "#121415",
+                    "surface-tint": "#abd600",
+                    "inverse-on-surface": "#2f3132",
+                    "background": "#121415",
+                    "tertiary-fixed": "#5bffa1",
+                    "surface-variant": "#333536",
+                    "surface-container-highest": "#333536",
+                    "on-tertiary-container": "#007440",
+                    "surface-dim": "#121415",
+                    "on-surface": "#e2e2e3",
+                    "secondary-fixed": "#ffe16d",
+                    "on-background": "#e2e2e3",
+                    "secondary-fixed-dim": "#e9c400",
+                    "surface-container-low": "#1a1c1d",
+                    "on-tertiary": "#00391d",
+                    "on-primary-container": "#556d00",
+                    "on-secondary-fixed-variant": "#544600",
+                    "surface-container-lowest": "#0c0e0f",
+                    "outline": "#8e9379",
+                    "secondary": "#fff9ef"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "unit": "4px",
+                    "margin-desktop": "32px",
+                    "gutter": "16px",
+                    "container-max": "1440px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "data-mono": ["JetBrains Mono"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "body-sm": ["Inter"],
+                    "title-md": ["Inter"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "label-caps": ["JetBrains Mono"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "data-mono": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "500"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-lg overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="w-full sticky top-0 z-50 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/30 shadow-[0_0_20px_rgba(171,214,0,0.05)] h-16">
+<div class="flex justify-between items-center px-margin-desktop w-full max-w-container-max mx-auto h-full">
+<div class="flex items-center gap-8">
+<span class="font-headline-lg text-headline-lg font-bold text-primary-fixed-dim tracking-tight">Nexora</span>
+<nav class="hidden md:block" aria-label="Main navigation">
+<ul class="flex gap-6 items-center">
+<li><a class="font-title-md text-title-md text-on-surface-variant hover:text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed-dim focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded" href="index.html">Home</a></li>
+<li><a class="font-title-md text-title-md text-on-surface-variant hover:text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed-dim focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded" href="market.html">Market</a></li>
+<li><a class="font-title-md text-title-md text-on-surface-variant hover:text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed-dim focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded" href="Trading.html">Trade</a></li>
+<li><a class="font-title-md text-title-md text-on-surface-variant hover:text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed-dim focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded" href="wallet.html">Wallet</a></li>
+<li><a class="font-title-md text-title-md text-on-surface-variant hover:text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed-dim focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded" href="academy.html">Academy</a></li>
+<li><a class="font-title-md text-title-md text-primary-fixed-dim border-b-2 border-primary-fixed-dim pb-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed-dim focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded" href="compliance.html">Compliance</a></li>
+<li><a class="font-title-md text-title-md text-on-surface-variant hover:text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed-dim focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded" href="contact.html">Contact</a></li>
+<li><a class="font-title-md text-title-md text-on-surface-variant hover:text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed-dim focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded" href="prototype.html">Prototype</a></li>
+</ul>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-highest/50 p-2 rounded-full transition-all duration-200">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-highest/50 p-2 rounded-full transition-all duration-200">settings</button>
+<button id="mobile-menu-btn" class="md:hidden material-symbols-outlined text-on-surface-variant hover:bg-surface-container-highest/50 p-2 rounded-full transition-all duration-200" aria-label="Toggle navigation menu" aria-expanded="false">menu</button>
+<div class="hidden md:flex gap-3">
+<button class="px-4 py-2 text-on-surface font-title-md active:scale-95 transition-transform">Log In</button>
+<button class="px-6 py-2 bg-primary-fixed-dim text-on-primary font-title-md rounded hover:bg-primary-container active:scale-95 transition-transform shadow-[0_0_15px_rgba(171,214,0,0.3)]">Get Started</button>
+</div>
+</div>
+</div>
+<!-- Mobile Navigation -->
+<div id="mobile-menu" class="md:hidden hidden border-t border-outline-variant/30 bg-surface/95 backdrop-blur-xl">
+<nav class="px-margin-desktop py-4" aria-label="Mobile navigation">
+<ul class="flex flex-col gap-1">
+<li><a class="block px-4 py-3 font-title-md text-title-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/30 rounded-lg transition-colors" href="index.html">Home</a></li>
+<li><a class="block px-4 py-3 font-title-md text-title-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/30 rounded-lg transition-colors" href="market.html">Market</a></li>
+<li><a class="block px-4 py-3 font-title-md text-title-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/30 rounded-lg transition-colors" href="Trading.html">Trade</a></li>
+<li><a class="block px-4 py-3 font-title-md text-title-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/30 rounded-lg transition-colors" href="wallet.html">Wallet</a></li>
+<li><a class="block px-4 py-3 font-title-md text-title-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/30 rounded-lg transition-colors" href="academy.html">Academy</a></li>
+<li><a class="block px-4 py-3 font-title-md text-title-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/30 rounded-lg transition-colors" href="compliance.html">Compliance</a></li>
+<li><a class="block px-4 py-3 font-title-md text-title-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/30 rounded-lg transition-colors" href="contact.html">Contact</a></li>
+<li><a class="block px-4 py-3 font-title-md text-title-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/30 rounded-lg transition-colors" href="prototype.html">Prototype</a></li>
+</ul>
+<div class="flex flex-col gap-2 mt-4 px-4 pt-4 border-t border-outline-variant/30">
+<button class="w-full px-4 py-2 text-on-surface font-title-md active:scale-95 transition-transform">Log In</button>
+<button class="w-full px-6 py-2 bg-primary-fixed-dim text-on-primary font-title-md rounded hover:bg-primary-container active:scale-95 transition-transform">Get Started</button>
+</div>
+</nav>
+</div>
+</header>
+<main class="relative">
+<!-- Hero Section -->
+<section class="relative min-h-[614px] flex flex-col items-center justify-center pt-24 pb-16 px-margin-desktop overflow-hidden">
+
+<div class="relative z-10 text-center max-w-4xl">
+<span class="font-label-caps text-label-caps text-primary-fixed-dim border border-primary-fixed-dim/30 px-3 py-1 rounded-full bg-primary-fixed-dim/5 mb-6 inline-block uppercase">Transparency First</span>
+<h1 class="font-display-lg text-display-lg md:text-[64px] text-on-surface leading-tight mb-8">
+                    Institutional-Grade <span class="text-primary-fixed-dim">Trust &amp; Compliance</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto mb-12">
+                    Nexora sets the global standard for digital asset compliance, employing multi-layered security protocols and rigorous regulatory frameworks to protect institutional and retail capital.
+                </p>
+<div class="flex flex-wrap justify-center gap-8 opacity-70">
+<div class="flex items-center gap-2 grayscale hover:grayscale-0 transition-all cursor-default">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="font-data-mono text-data-mono">ISO 27001</span>
+</div>
+<div class="flex items-center gap-2 grayscale hover:grayscale-0 transition-all cursor-default">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">security</span>
+<span class="font-data-mono text-data-mono">SOC 2 TYPE II</span>
+</div>
+<div class="flex items-center gap-2 grayscale hover:grayscale-0 transition-all cursor-default">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">gavel</span>
+<span class="font-data-mono text-data-mono">VASP REGULATED</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Regulatory Framework -->
+<section class="py-24 px-margin-desktop max-w-container-max mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="glass-card p-8 glow-border transition-all">
+<div class="h-12 w-12 bg-primary-fixed-dim/10 rounded flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary-fixed-dim text-2xl">verified</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-4">Licensing</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                        Nexora holds Virtual Asset Service Provider (VASP) licenses in 14 jurisdictions globally, adhering to strict financial reporting and operational standards.
+                    </p>
+</div>
+<div class="glass-card p-8 glow-border transition-all">
+<div class="h-12 w-12 bg-primary-fixed-dim/10 rounded flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary-fixed-dim text-2xl">language</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-4">Global Operations</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                        Our legal teams collaborate with international regulators to ensure seamless cross-border compliance, bridging the gap between TradFi and DeFi.
+                    </p>
+</div>
+<div class="glass-card p-8 glow-border transition-all">
+<div class="h-12 w-12 bg-primary-fixed-dim/10 rounded flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary-fixed-dim text-2xl">rule</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-4">Audited Standards</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                        Regular third-party audits ensure our systems meet the highest levels of data integrity, financial solvency, and security resilience.
+                    </p>
+</div>
+</div>
+</section>
+<!-- KYC/AML Workflow -->
+<section class="py-24 bg-surface-container-lowest">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="text-center mb-20">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">Automated KYC/AML Engine</h2>
+<p class="text-on-surface-variant font-body-lg max-w-xl mx-auto">Precision verification powered by AI to ensure the integrity of the Nexora network.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 relative">
+<div class="flex flex-col items-center text-center group">
+<div class="w-16 h-16 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center mb-6 relative step-line group-hover:border-primary-fixed-dim transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary-fixed-dim transition-colors">person_add</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface mb-2">Identification</h4>
+<p class="text-body-sm text-on-surface-variant">Biometric face matching against government-issued documents.</p>
+</div>
+<div class="flex flex-col items-center text-center group">
+<div class="w-16 h-16 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center mb-6 relative step-line group-hover:border-primary-fixed-dim transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary-fixed-dim transition-colors">search_check</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface mb-2">Screening</h4>
+<p class="text-body-sm text-on-surface-variant">Real-time PEP, sanctions, and adverse media database checks.</p>
+</div>
+<div class="flex flex-col items-center text-center group">
+<div class="w-16 h-16 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center mb-6 relative step-line group-hover:border-primary-fixed-dim transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary-fixed-dim transition-colors">shield</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface mb-2">Risk Scoring</h4>
+<p class="text-body-sm text-on-surface-variant">Heuristic-based assessment of transactional behavior patterns.</p>
+</div>
+<div class="flex flex-col items-center text-center group">
+<div class="w-16 h-16 rounded-full bg-primary-fixed-dim flex items-center justify-center mb-6 relative">
+<span class="material-symbols-outlined text-on-primary">done_all</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface mb-2">Finalization</h4>
+<p class="text-body-sm text-on-surface-variant">Vaulted encryption of user data and active account provisioning.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Security Standards Grid -->
+<section class="py-24 px-margin-desktop max-w-container-max mx-auto">
+<div class="mb-12">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Institutional Security Architecture</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-outline-variant/20 border border-outline-variant/20 overflow-hidden rounded-xl">
+<div class="bg-surface p-12 hover:bg-surface-container transition-colors group">
+<span class="material-symbols-outlined text-4xl text-primary-fixed-dim mb-6">ac_unit</span>
+<h4 class="font-title-md text-title-md text-on-surface mb-4">Cold Storage Vaults</h4>
+<p class="font-body-sm text-on-surface-variant">98% of digital assets are stored in air-gapped, multi-location geographic vaults utilizing HSM hardware.</p>
+</div>
+<div class="bg-surface p-12 hover:bg-surface-container transition-colors group">
+<span class="material-symbols-outlined text-4xl text-primary-fixed-dim mb-6">key</span>
+<h4 class="font-title-md text-title-md text-on-surface mb-4">Multi-Signature Access</h4>
+<p class="font-body-sm text-on-surface-variant">Transactional consensus requiring multiple authorized signatures from globally distributed physical security keys.</p>
+</div>
+<div class="bg-surface p-12 hover:bg-surface-container transition-colors group">
+<span class="material-symbols-outlined text-4xl text-primary-fixed-dim mb-6">fingerprint</span>
+<h4 class="font-title-md text-title-md text-on-surface mb-4">Adaptive Biometrics</h4>
+<p class="font-body-sm text-on-surface-variant">Machine-learning based behavioral biometrics that detect unauthorized account access in real-time.</p>
+</div>
+<div class="bg-surface p-12 hover:bg-surface-container transition-colors group">
+<span class="material-symbols-outlined text-4xl text-primary-fixed-dim mb-6">emergency</span>
+<h4 class="font-title-md text-title-md text-on-surface mb-4">Incident Response</h4>
+<p class="font-body-sm text-on-surface-variant">24/7 dedicated SOC (Security Operations Center) with a guaranteed response time of under 300 seconds.</p>
+</div>
+</div>
+</section>
+<!-- Data Privacy -->
+<section class="py-24 bg-surface-container-low border-y border-outline-variant/20">
+<div class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-6">Privacy is a Fundamental Right</h2>
+<p class="font-body-lg text-on-surface-variant mb-8">
+                        At Nexora, we exceed GDPR and CCPA standards. We believe you should have absolute control over your digital footprint. Your data is encrypted at rest and in transit, with no third-party access permitted.
+                    </p>
+<ul class="space-y-4">
+<li class="flex gap-4 items-start">
+<span class="material-symbols-outlined text-primary-fixed-dim mt-1">check_circle</span>
+<span class="font-body-sm text-on-surface">Right to Erasure: Permanent deletion of your data upon request.</span>
+</li>
+<li class="flex gap-4 items-start">
+<span class="material-symbols-outlined text-primary-fixed-dim mt-1">check_circle</span>
+<span class="font-body-sm text-on-surface">Data Portability: Standardized exports for your personal transaction history.</span>
+</li>
+<li class="flex gap-4 items-start">
+<span class="material-symbols-outlined text-primary-fixed-dim mt-1">check_circle</span>
+<span class="font-body-sm text-on-surface">Zero-Knowledge Protocols: We verify credentials without storing sensitive raw data.</span>
+</li>
+</ul>
+</div>
+<div class="relative">
+<div class="aspect-square glass-card rounded-2xl flex items-center justify-center p-12 border-primary-fixed-dim/20">
+<div class="text-center">
+<span class="material-symbols-outlined text-[120px] text-primary-fixed-dim/40 mb-4" style="font-variation-settings: 'FILL' 1;">privacy_tip</span>
+<p class="font-data-mono text-data-mono text-primary-fixed-dim">END-TO-END ENCRYPTED</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Transparency Reports -->
+<section class="py-24 px-margin-desktop max-w-container-max mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Transparency Archive</h2>
+<p class="text-on-surface-variant font-body-lg">Verify our reserves and operational health through verifiable audit logs.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="flex items-center justify-between p-6 border border-outline-variant rounded-lg hover:border-primary-fixed-dim transition-colors group">
+<div class="flex items-center gap-6">
+<span class="material-symbols-outlined text-3xl text-on-surface-variant group-hover:text-primary-fixed-dim">description</span>
+<div>
+<h5 class="font-title-md text-on-surface">Q3 2024 Audit Summary</h5>
+<p class="text-body-sm text-on-surface-variant">Deloitte &amp; Touche Verification Statement</p>
+</div>
+</div>
+<button class="material-symbols-outlined p-2 hover:bg-surface-container-highest rounded-full">download</button>
+</div>
+<div class="flex items-center justify-between p-6 border border-outline-variant rounded-lg hover:border-primary-fixed-dim transition-colors group">
+<div class="flex items-center gap-6">
+<span class="material-symbols-outlined text-3xl text-on-surface-variant group-hover:text-primary-fixed-dim">account_balance</span>
+<div>
+<h5 class="font-title-md text-on-surface">Real-time Reserve Report</h5>
+<p class="text-body-sm text-on-surface-variant">Proof of Reserves (Merkle Tree)</p>
+</div>
+</div>
+<button class="material-symbols-outlined p-2 hover:bg-surface-container-highest rounded-full">visibility</button>
+</div>
+</div>
+</section>
+<!-- FAQ Accordion -->
+<section class="py-24 bg-surface-container-lowest border-t border-outline-variant/20">
+<div class="max-w-3xl mx-auto px-margin-desktop">
+<h2 class="font-headline-lg text-headline-lg text-on-surface text-center mb-12">Compliance FAQ</h2>
+<div class="space-y-4">
+<details class="group border-b border-outline-variant/30 pb-4">
+<summary class="flex justify-between items-center cursor-pointer list-none py-4">
+<span class="font-title-md text-on-surface">Why do I need to complete KYC to trade?</span>
+<span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<p class="font-body-sm text-on-surface-variant pt-2 leading-relaxed">
+                            KYC (Know Your Customer) is a legal requirement under international AML (Anti-Money Laundering) regulations. It prevents illicit activities and ensures that Nexora remains a safe, regulated platform for all institutional and retail users.
+                        </p>
+</details>
+<details class="group border-b border-outline-variant/30 pb-4">
+<summary class="flex justify-between items-center cursor-pointer list-none py-4">
+<span class="font-title-md text-on-surface">Is my personal data shared with third parties?</span>
+<span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<p class="font-body-sm text-on-surface-variant pt-2 leading-relaxed">
+                            No. Your data is encrypted and stored in secure, siloed environments. We only share data when legally compelled by a valid court order or regulatory mandate, following strict internal verification protocols.
+                        </p>
+</details>
+<details class="group border-b border-outline-variant/30 pb-4">
+<summary class="flex justify-between items-center cursor-pointer list-none py-4">
+<span class="font-title-md text-on-surface">How are Nexora reserves audited?</span>
+<span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<p class="font-body-sm text-on-surface-variant pt-2 leading-relaxed">
+                            We employ Big Four auditing firms to perform quarterly attestation reports. Furthermore, our Proof of Reserves system allows users to cryptographically verify their account balance within our total reserve pool at any time.
+                        </p>
+</details>
+</div>
+</div>
+</section>
+<!-- Contact / Reporting Section -->
+<section class="py-24 px-margin-desktop max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-2 gap-12">
+<div class="glass-card p-10 border-error/20">
+<span class="material-symbols-outlined text-error text-4xl mb-6">campaign</span>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-4">Whistleblower Portal</h3>
+<p class="text-on-surface-variant mb-8">Report unethical behavior or compliance violations through our secure, anonymous channel. We protect the identity of all reporters.</p>
+<button class="px-6 py-3 border border-error text-error hover:bg-error/10 transition-colors font-title-md rounded">Submit Secure Report</button>
+</div>
+<div class="glass-card p-10 border-primary-fixed-dim/20">
+<span class="material-symbols-outlined text-primary-fixed-dim text-4xl mb-6">policy</span>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-4">Law Enforcement Requests</h3>
+<p class="text-on-surface-variant mb-8">Official portal for law enforcement agencies to submit valid legal requests. Our dedicated legal team responds to verified inquiries within 48 hours.</p>
+<button class="px-6 py-3 border border-primary-fixed-dim text-primary-fixed-dim hover:bg-primary-fixed-dim/10 transition-colors font-title-md rounded">Access Agency Portal</button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-margin-desktop px-gutter flex flex-col md:flex-row justify-between items-start gap-gutter max-w-container-max mx-auto border-t border-surface-variant bg-surface-container-lowest">
+<div class="flex flex-col gap-4">
+<span class="font-display-lg text-title-md text-primary-fixed">Nexora</span>
+<p class="max-w-xs font-body-sm text-body-sm text-on-surface-variant">© 2024 Nexora Global. Licensed Digital Asset Provider. Trading carries high risk.</p>
+<div class="flex gap-4 mt-2">
+<a href="#" class="text-on-surface-variant hover:text-primary-fixed cursor-pointer transition-colors"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg></a>
+<a href="#" class="text-on-surface-variant hover:text-primary-fixed cursor-pointer transition-colors"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+<a href="#" class="text-on-surface-variant hover:text-primary-fixed cursor-pointer transition-colors"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+<a href="#" class="text-on-surface-variant hover:text-primary-fixed cursor-pointer transition-colors"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-xs mt-4">Made By: <a href="https://sites.google.com/view/craft-ideas-studio/home" target="_blank" rel="noopener noreferrer" class="text-primary-fixed hover:text-primary-fixed-dim transition-colors">Craft Idea's Studio</a></p>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-12">
+<div class="flex flex-col gap-3">
+<span class="font-label-caps text-on-surface mb-2">Products</span>
+<a class="font-body-sm text-on-surface-variant hover:text-primary-fixed transition-all" href="#">Markets</a>
+<a class="font-body-sm text-on-surface-variant hover:text-primary-fixed transition-all" href="#">Spot Trading</a>
+<a class="font-body-sm text-on-surface-variant hover:text-primary-fixed transition-all" href="#">Derivatives</a>
+</div>
+<div class="flex flex-col gap-3">
+<span class="font-label-caps text-on-surface mb-2">Company</span>
+<a class="font-body-sm text-on-surface-variant hover:text-primary-fixed transition-all" href="#">Institutional</a>
+<a class="font-body-sm text-on-surface-variant hover:text-primary-fixed transition-all" href="#">Security</a>
+<a class="font-body-sm text-on-surface-variant hover:text-primary-fixed transition-all" href="#">Privacy Policy</a>
+</div>
+<div class="flex flex-col gap-3">
+<span class="font-label-caps text-on-surface mb-2">Support</span>
+<a class="font-body-sm text-on-surface-variant hover:text-primary-fixed transition-all" href="#">API Docs</a>
+<a class="font-body-sm text-on-surface-variant hover:text-primary-fixed transition-all" href="#">Help Center</a>
+<a class="font-body-sm text-on-surface-variant hover:text-primary-fixed transition-all" href="#">Terms of Service</a>
+</div>
+</div>
+</footer>
+<script>
+        // Simple micro-interaction for navbar transparency shift
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('bg-surface/95');
+                header.classList.remove('bg-surface/80');
+            } else {
+                header.classList.add('bg-surface/80');
+                header.classList.remove('bg-surface/95');
+            }
+        });
+    </script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){var e=document.getElementById('mobile-menu-btn'),t=document.getElementById('mobile-menu');if(e&&t)e.addEventListener('click',function(){t.classList.toggle('hidden'),'true'===e.getAttribute('aria-expanded')?e.setAttribute('aria-expanded','false'):e.setAttribute('aria-expanded','true'),e.textContent='menu'===e.textContent?'close':'menu'})});
+</script>
+</body></html>

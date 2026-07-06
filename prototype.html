@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nexora | Prototype Disclaimer</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Space+Grotesk:wght@500;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#5bffa1",
+                        "surface-tint": "#abd600",
+                        "on-error-container": "#ffdad6",
+                        "surface-dim": "#121415",
+                        "outline": "#8e9379",
+                        "secondary-container": "#ffdb3c",
+                        "on-tertiary": "#00391d",
+                        "on-secondary-fixed": "#221b00",
+                        "tertiary": "#ffffff",
+                        "secondary-fixed": "#ffe16d",
+                        "on-surface": "#e2e2e3",
+                        "on-primary-container": "#556d00",
+                        "on-secondary-container": "#725f00",
+                        "tertiary-fixed-dim": "#00e383",
+                        "on-tertiary-fixed-variant": "#00522c",
+                        "surface-variant": "#333536",
+                        "surface-container-highest": "#333536",
+                        "on-surface-variant": "#c4c9ac",
+                        "surface-container": "#1e2021",
+                        "on-background": "#e2e2e3",
+                        "on-secondary-fixed-variant": "#544600",
+                        "on-primary": "#283500",
+                        "on-secondary": "#3a3000",
+                        "on-primary-fixed": "#161e00",
+                        "primary-fixed": "#c3f400",
+                        "background": "#05070A",
+                        "primary": "#ffffff",
+                        "on-error": "#690005",
+                        "secondary": "#A3FF12",
+                        "on-tertiary-fixed": "#00210e",
+                        "tertiary-fixed": "#5bffa1",
+                        "outline-variant": "#444933",
+                        "on-tertiary-container": "#007440",
+                        "primary-fixed-dim": "#abd600",
+                        "surface-container-high": "#282a2b",
+                        "surface-bright": "#38393a",
+                        "inverse-primary": "#506600",
+                        "error": "#ffb4ab",
+                        "inverse-on-surface": "#2f3132",
+                        "error-container": "#93000a",
+                        "surface-container-lowest": "#0c0e0f",
+                        "primary-container": "#c3f400",
+                        "inverse-surface": "#e2e2e3",
+                        "surface": "#121415",
+                        "surface-container-low": "#1a1c1d",
+                        "secondary-fixed-dim": "#e9c400",
+                        "on-primary-fixed-variant": "#3c4d00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem",
+                        "card": "24px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "gutter": "16px",
+                        "container-max": "1440px",
+                        "unit": "4px",
+                        "margin-desktop": "32px"
+                    },
+                    "fontFamily": {
+                        "title-md": ["Inter", "sans-serif"],
+                        "label-caps": ["JetBrains Mono", "monospace"],
+                        "headline-lg-mobile": ["Space Grotesk", "sans-serif"],
+                        "display-lg": ["Space Grotesk", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "body-sm": ["Inter", "sans-serif"],
+                        "headline-lg": ["Space Grotesk", "sans-serif"],
+                        "data-mono": ["JetBrains Mono", "monospace"]
+                    },
+                    "fontSize": {
+                        "title-md": ["20px", { "lineHeight": "28px", "fontWeight": "500" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "data-mono": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #05070A;
+            color: #e2e2e3;
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: rgba(20, 23, 24, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(44, 48, 50, 0.5);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+        }
+        .neon-glow {
+            box-shadow: 0 0 15px rgba(163, 255, 18, 0.15);
+        }
+        .glow-border:hover {
+            border-color: #A3FF12;
+            box-shadow: inset 0 0 8px rgba(163, 255, 18, 0.2), 0 0 12px rgba(163, 255, 18, 0.1);
+        }
+        .cyber-gradient {
+            background: linear-gradient(135deg, #141718 0%, #05070A 100%);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="font-body-lg text-on-surface">
+<!-- Top Navigation Shell -->
+<header class="w-full sticky top-0 z-50 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/30 shadow-[0_0_20px_rgba(171,214,0,0.05)] h-16">
+<div class="flex justify-between items-center px-margin-desktop w-full max-w-container-max mx-auto h-full">
+<div class="flex items-center gap-8">
+<span class="font-headline-lg text-headline-lg font-bold text-primary-fixed-dim tracking-tight">Nexora</span>
+<nav class="hidden md:block" aria-label="Main navigation">
+<ul class="flex gap-6 items-center">
+<li><a class="font-title-md text-title-md text-on-surface-variant hover:text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed-dim focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded" href="index.html">Home</a></li>
+<li><a class="font-title-md text-title-md text-on-surface-variant hover:text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed-dim focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded" href="market.html">Market</a></li>
+<li><a class="font-title-md text-title-md text-on-surface-variant hover:text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed-dim focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded" href="Trading.html">Trade</a></li>
+<li><a class="font-title-md text-title-md text-on-surface-variant hover:text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed-dim focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded" href="wallet.html">Wallet</a></li>
+<li><a class="font-title-md text-title-md text-on-surface-variant hover:text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed-dim focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded" href="academy.html">Academy</a></li>
+<li><a class="font-title-md text-title-md text-on-surface-variant hover:text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed-dim focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded" href="compliance.html">Compliance</a></li>
+<li><a class="font-title-md text-title-md text-on-surface-variant hover:text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed-dim focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded" href="contact.html">Contact</a></li>
+<li><a class="font-title-md text-title-md text-primary-fixed-dim border-b-2 border-primary-fixed-dim pb-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed-dim focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded" href="prototype.html">Prototype</a></li>
+</ul>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-highest/50 p-2 rounded-full transition-all duration-200">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-highest/50 p-2 rounded-full transition-all duration-200">settings</button>
+<button id="mobile-menu-btn" class="md:hidden material-symbols-outlined text-on-surface-variant hover:bg-surface-container-highest/50 p-2 rounded-full transition-all duration-200" aria-label="Toggle navigation menu" aria-expanded="false">menu</button>
+<div class="hidden md:flex gap-3">
+<button class="px-4 py-2 text-on-surface font-title-md active:scale-95 transition-transform">Log In</button>
+<button class="px-6 py-2 bg-primary-fixed-dim text-on-primary font-title-md rounded hover:bg-primary-container active:scale-95 transition-transform shadow-[0_0_15px_rgba(171,214,0,0.3)]">Get Started</button>
+</div>
+</div>
+</div>
+<!-- Mobile Navigation -->
+<div id="mobile-menu" class="md:hidden hidden border-t border-outline-variant/30 bg-surface/95 backdrop-blur-xl">
+<nav class="px-margin-desktop py-4" aria-label="Mobile navigation">
+<ul class="flex flex-col gap-1">
+<li><a class="block px-4 py-3 font-title-md text-title-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/30 rounded-lg transition-colors" href="index.html">Home</a></li>
+<li><a class="block px-4 py-3 font-title-md text-title-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/30 rounded-lg transition-colors" href="market.html">Market</a></li>
+<li><a class="block px-4 py-3 font-title-md text-title-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/30 rounded-lg transition-colors" href="Trading.html">Trade</a></li>
+<li><a class="block px-4 py-3 font-title-md text-title-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/30 rounded-lg transition-colors" href="wallet.html">Wallet</a></li>
+<li><a class="block px-4 py-3 font-title-md text-title-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/30 rounded-lg transition-colors" href="academy.html">Academy</a></li>
+<li><a class="block px-4 py-3 font-title-md text-title-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/30 rounded-lg transition-colors" href="compliance.html">Compliance</a></li>
+<li><a class="block px-4 py-3 font-title-md text-title-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/30 rounded-lg transition-colors" href="contact.html">Contact</a></li>
+<li><a class="block px-4 py-3 font-title-md text-title-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/30 rounded-lg transition-colors" href="prototype.html">Prototype</a></li>
+</ul>
+<div class="flex flex-col gap-2 mt-4 px-4 pt-4 border-t border-outline-variant/30">
+<button class="w-full px-4 py-2 text-on-surface font-title-md active:scale-95 transition-transform">Log In</button>
+<button class="w-full px-6 py-2 bg-primary-fixed-dim text-on-primary font-title-md rounded hover:bg-primary-container active:scale-95 transition-transform">Get Started</button>
+</div>
+</nav>
+</div>
+</header>
+<main class="pt-24 pb-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<!-- Hero Section -->
+<section class="flex flex-col items-center text-center mb-16 animate-fade-in">
+<div class="glass-card px-8 py-6 rounded-card mb-8 border border-secondary/20 flex flex-col items-center">
+<img alt="Craft Idea's Studio" class="h-16 md:h-20 mb-4 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJ1p6jJ-S_JjdbCEEWf7nJadpPEgnTaHUtKCD5bb-djAXKEk5xllojNYM0pXwXywkLufJzAClg52C-zvu4_lBvJLYwmLnbq-G2pRGrvYFVtkZnUBLvA8_0by9yIQ7fOaI6WHzFBOB13QDv8SnB-vhSDlUKxSXq6X2Yg9Ujb9xsOuFoq70BwcejCKcwFEbPgF1S_qmJekhbvUeF_QCOnrpDQKqYxLp1MrrWoIEfzZqXGUBuDuScs6_0jDkcXxqhqhZbTg"/>
+<div class="inline-flex items-center px-3 py-1 rounded-full bg-secondary/10 border border-secondary/30 text-secondary text-label-caps font-label-caps uppercase mb-4">
+                    Prototype Website
+                </div>
+</div>
+<h1 class="font-display-lg text-display-lg text-primary mb-4 max-w-3xl mx-auto leading-tight">
+                Nexora <span class="text-secondary">Prototype Disclaimer</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+                This website is a conceptual demonstration created for educational, portfolio, and UI/UX showcase purposes. It does not represent a live financial application.
+            </p>
+</section>
+<!-- Main Disclaimer Card -->
+<section class="mb-16">
+<div class="glass-card p-8 md:p-12 rounded-card border-l-4 border-l-secondary relative overflow-hidden">
+<div class="absolute top-0 right-0 p-8 opacity-5">
+<span class="material-symbols-outlined text-[120px] text-secondary">warning</span>
+</div>
+<div class="relative z-10">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-secondary text-headline-lg">warning</span>
+<h2 class="font-headline-lg text-headline-lg text-primary">Important Notice</h2>
+</div>
+<p class="font-body-lg text-body-lg mb-8 leading-relaxed max-w-4xl">
+                        This website is a non-functional prototype created exclusively for demonstration and portfolio purposes by <strong class="text-secondary">Craft Idea's Studio</strong>. All financial data, trading mechanisms, and interactive elements displayed are simulated and do not reflect real-market activities.
+                    </p>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<div class="flex items-start gap-4 p-4 rounded-xl bg-surface-container-low/50">
+<span class="material-symbols-outlined text-error mt-1">block</span>
+<div>
+<h4 class="font-title-md text-title-md text-primary mb-1">No Real Trading</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Execution of trades is strictly simulated with no connection to exchanges.</p>
+</div>
+</div>
+<div class="flex items-start gap-4 p-4 rounded-xl bg-surface-container-low/50">
+<span class="material-symbols-outlined text-error mt-1">no_accounts</span>
+<div>
+<h4 class="font-title-md text-title-md text-primary mb-1">No Real Deposits</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">The wallet and deposit interfaces do not process actual currency or tokens.</p>
+</div>
+</div>
+<div class="flex items-start gap-4 p-4 rounded-xl bg-surface-container-low/50">
+<span class="material-symbols-outlined text-error mt-1">dangerous</span>
+<div>
+<h4 class="font-title-md text-title-md text-primary mb-1">No Withdrawals</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Any balances shown are fictitious; withdrawal actions will not be processed.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Feature Grid (Bento Style) -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+<div class="glass-card p-6 rounded-card glow-border transition-all flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-secondary mb-4">folder_special</span>
+<h3 class="font-title-md text-title-md text-primary mb-2">Portfolio Project</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">A curated showcase piece demonstrating enterprise-level Fintech design patterns.</p>
+</div>
+</div>
+<div class="glass-card p-6 rounded-card glow-border transition-all flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-secondary mb-4">web</span>
+<h3 class="font-title-md text-title-md text-primary mb-2">Prototype Only</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Built for conceptual validation. No backend or server-side data processing is active.</p>
+</div>
+</div>
+<div class="glass-card p-6 rounded-card glow-border transition-all flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-secondary mb-4">shield_person</span>
+<h3 class="font-title-md text-title-md text-primary mb-2">Privacy Focus</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">No real user data is collected or stored. All interactions are local and temporary.</p>
+</div>
+</div>
+<div class="glass-card p-6 rounded-card glow-border transition-all flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-secondary mb-4">code_off</span>
+<h3 class="font-title-md text-title-md text-primary mb-2">Modern Tech</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Leveraging the latest UI/UX frameworks to simulate a next-gen trading environment.</p>
+</div>
+</div>
+</section>
+<!-- About Section -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
+<div class="relative rounded-card overflow-hidden h-[400px]">
+<img class="w-full h-full object-cover rounded-card" data-alt="A futuristic dark control room with holographic displays of global cryptocurrency market trends. The aesthetic is clean and high-tech, using a deep obsidian base and vibrant neon green accents. Multiple translucent screens show complex data visualizations, capturing the essence of an institutional-grade trading platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQhSNREUTR8baI2Xi_kmHNZtvTwpO5dmrDrL1xZSkGKufKumoz0BQkaWT9TSFDuUT657F4vG-P28QCznlh3U-xHGLBVj3HFdmnYRHMS42qQloV22WeaVpkACyaRvDLtEcKJDY8lN8ftE3Q8xH_OC0NGFAOFoI9tXOnhMGEIzig33PyURBjndYX-OlRTom1u0z1Mtw-CxJi8Hq2V_vnaDdqQ4vEVqIT8kIigUFl8N5ue7L2YhzzNfKS"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-60"></div>
+</div>
+<div class="space-y-6">
+<h2 class="font-headline-lg text-headline-lg text-primary">About Nexora</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                    Nexora was conceived as a theoretical high-frequency trading platform designed for institutional investors. The project focuses on "Atmospheric Depth" and "Precision Engineering," balancing technical density with a "Modern FinTech meets Cyberpunk" aesthetic.
+                </p>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                    Through Nexora, Craft Idea's Studio explores how high-fidelity visual accents like Neon Green and Cyber Gold can provide clarity in complex data environments without compromising the professional authority required by enterprise software.
+                </p>
+<div class="pt-4">
+<p class="font-label-caps text-label-caps text-secondary mb-4">DEVELOPMENT FOCUS:</p>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant/30 text-on-surface-variant text-body-sm">UI Performance</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant/30 text-on-surface-variant text-body-sm">Data Density</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant/30 text-on-surface-variant text-body-sm">Glassmorphism</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant/30 text-on-surface-variant text-body-sm">Cyberpunk Aesthetic</span>
+</div>
+</div>
+</div>
+</section>
+<!-- CTAs -->
+<section class="flex flex-col md:flex-row items-center justify-center gap-6 py-12 border-t border-outline-variant/20">
+<a class="group relative px-8 py-4 bg-secondary text-background font-bold rounded-xl transition-all hover:shadow-[0_0_20px_rgba(163,255,18,0.4)] flex items-center gap-3 active:scale-95" href="index.html">
+                Return to Prototype
+                <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+<a class="px-8 py-4 bg-transparent border border-secondary text-secondary font-bold rounded-xl transition-all hover:bg-secondary/10 flex items-center gap-3 active:scale-95" href="https://sites.google.com/view/craft-ideas-studio/home" target="_blank">
+                Visit Craft Idea's Studio
+                <span class="material-symbols-outlined">launch</span>
+</a>
+</section>
+<!-- Attribution -->
+<section class="text-center pb-8">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Designed &amp; Developed By <a class="text-secondary hover:transition-all" href="https://sites.google.com/view/craft-ideas-studio/home">Craft Idea's Studio</a>
+</p>
+</section>
+</main>
+<!-- Footer Shell -->
+<!-- Footer -->
+<footer class="w-full py-margin-desktop px-gutter flex flex-col md:flex-row justify-between items-start gap-gutter max-w-container-max mx-auto border-t border-surface-variant bg-surface-container-lowest">
+<div class="flex flex-col gap-4">
+<span class="font-display-lg text-title-md text-primary-fixed">Nexora</span>
+<p class="max-w-xs font-body-sm text-body-sm text-on-surface-variant">© 2024 Nexora Global. Licensed Digital Asset Provider. Trading carries high risk.</p>
+<div class="flex gap-4 mt-2">
+<a href="#" class="text-on-surface-variant hover:text-primary-fixed cursor-pointer transition-colors"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg></a>
+<a href="#" class="text-on-surface-variant hover:text-primary-fixed cursor-pointer transition-colors"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+<a href="#" class="text-on-surface-variant hover:text-primary-fixed cursor-pointer transition-colors"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+<a href="#" class="text-on-surface-variant hover:text-primary-fixed cursor-pointer transition-colors"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-xs mt-4">Made By: <a href="https://sites.google.com/view/craft-ideas-studio/home" target="_blank" rel="noopener noreferrer" class="text-primary-fixed hover:text-primary-fixed-dim transition-colors">Craft Idea's Studio</a></p>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-12">
+<div class="flex flex-col gap-3">
+<span class="font-label-caps text-on-surface mb-2">Products</span>
+<a class="font-body-sm text-on-surface-variant hover:text-primary-fixed transition-all" href="#">Markets</a>
+<a class="font-body-sm text-on-surface-variant hover:text-primary-fixed transition-all" href="#">Spot Trading</a>
+<a class="font-body-sm text-on-surface-variant hover:text-primary-fixed transition-all" href="#">Derivatives</a>
+</div>
+<div class="flex flex-col gap-3">
+<span class="font-label-caps text-on-surface mb-2">Company</span>
+<a class="font-body-sm text-on-surface-variant hover:text-primary-fixed transition-all" href="#">Institutional</a>
+<a class="font-body-sm text-on-surface-variant hover:text-primary-fixed transition-all" href="#">Security</a>
+<a class="font-body-sm text-on-surface-variant hover:text-primary-fixed transition-all" href="#">Privacy Policy</a>
+</div>
+<div class="flex flex-col gap-3">
+<span class="font-label-caps text-on-surface mb-2">Support</span>
+<a class="font-body-sm text-on-surface-variant hover:text-primary-fixed transition-all" href="#">API Docs</a>
+<a class="font-body-sm text-on-surface-variant hover:text-primary-fixed transition-all" href="#">Help Center</a>
+<a class="font-body-sm text-on-surface-variant hover:text-primary-fixed transition-all" href="#">Terms of Service</a>
+</div>
+</div>
+</footer>
+<!-- Interactive Ambient Glow -->
+<div class="fixed top-[-10%] right-[-10%] w-[40%] h-[40%] bg-secondary/5 rounded-full blur-[120px] -z-10 pointer-events-none"></div>
+<div class="fixed bottom-[-10%] left-[-10%] w-[40%] h-[40%] bg-secondary/5 rounded-full blur-[120px] -z-10 pointer-events-none"></div>
+<script>
+        // Subtle interaction: Card lift effect
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+    </script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){var e=document.getElementById('mobile-menu-btn'),t=document.getElementById('mobile-menu');if(e&&t)e.addEventListener('click',function(){t.classList.toggle('hidden'),'true'===e.getAttribute('aria-expanded')?e.setAttribute('aria-expanded','false'):e.setAttribute('aria-expanded','true'),e.textContent='menu'===e.textContent?'close':'menu'})});
+</script>
+</body></html>

@@ -1,0 +1,528 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Nexora | Professional Trading Ecosystem</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Hanken+Grotesk:wght@600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(26, 29, 30, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(44, 48, 50, 1);
+        }
+        .neon-glow {
+            box-shadow: 0 0 15px rgba(171, 214, 0, 0.2);
+        }
+        .neon-glow:hover {
+            box-shadow: 0 0 25px rgba(171, 214, 0, 0.4);
+        }
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .ticker-animate {
+            display: flex;
+            width: fit-content;
+            animation: scroll 30s linear infinite;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#161e00",
+                        "surface-tint": "#abd600",
+                        "surface-variant": "#333536",
+                        "background": "#121415",
+                        "error-container": "#93000a",
+                        "surface-bright": "#38393a",
+                        "inverse-surface": "#e2e2e3",
+                        "on-tertiary-fixed": "#00210e",
+                        "on-tertiary-fixed-variant": "#00522c",
+                        "on-background": "#e2e2e3",
+                        "outline-variant": "#444933",
+                        "surface": "#121415",
+                        "primary": "#ffffff",
+                        "surface-container-highest": "#333536",
+                        "surface-container-lowest": "#0c0e0f",
+                        "surface-container-low": "#1a1c1d",
+                        "surface-container": "#1e2021",
+                        "tertiary": "#ffffff",
+                        "inverse-on-surface": "#2f3132",
+                        "on-primary-fixed-variant": "#3c4d00",
+                        "tertiary-fixed": "#5bffa1",
+                        "primary-fixed-dim": "#abd600",
+                        "on-secondary": "#3a3000",
+                        "surface-container-high": "#282a2b",
+                        "outline": "#8e9379",
+                        "on-error": "#690005",
+                        "on-secondary-container": "#725f00",
+                        "on-surface-variant": "#c4c9ac",
+                        "primary-container": "#c3f400",
+                        "surface-dim": "#121415",
+                        "tertiary-fixed-dim": "#00e383",
+                        "secondary-container": "#ffdb3c",
+                        "on-tertiary": "#00391d",
+                        "on-secondary-fixed-variant": "#544600",
+                        "inverse-primary": "#506600",
+                        "error": "#ffb4ab",
+                        "secondary-fixed-dim": "#e9c400",
+                        "on-tertiary-container": "#007440",
+                        "tertiary-container": "#5bffa1",
+                        "secondary": "#fff9ef",
+                        "on-primary": "#283500",
+                        "on-primary-container": "#556d00",
+                        "secondary-fixed": "#ffe16d",
+                        "on-secondary-fixed": "#221b00",
+                        "primary-fixed": "#c3f400",
+                        "on-surface": "#e2e2e3",
+                        "on-error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "container-max": "1440px",
+                        "gutter": "16px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "32px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "title-md": ["Inter"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "label-caps": ["JetBrains Mono"],
+                        "data-mono": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "500"}],
+                        "data-mono": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<header class="w-full sticky top-0 z-50 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/30 shadow-[0_0_20px_rgba(171,214,0,0.05)] h-16">
+<div class="flex justify-between items-center px-margin-desktop w-full max-w-container-max mx-auto h-full">
+<div class="flex items-center gap-8">
+<span class="font-headline-lg text-headline-lg font-bold text-primary-fixed-dim tracking-tight">Nexora</span>
+<nav class="hidden md:block" aria-label="Main navigation">
+<ul class="flex gap-6 items-center">
+<li><a class="font-title-md text-title-md text-primary-fixed-dim border-b-2 border-primary-fixed-dim pb-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed-dim focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded" href="index.html">Home</a></li>
+<li><a class="font-title-md text-title-md text-on-surface-variant hover:text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed-dim focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded" href="market.html">Market</a></li>
+<li><a class="font-title-md text-title-md text-on-surface-variant hover:text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed-dim focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded" href="Trading.html">Trade</a></li>
+<li><a class="font-title-md text-title-md text-on-surface-variant hover:text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed-dim focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded" href="wallet.html">Wallet</a></li>
+<li><a class="font-title-md text-title-md text-on-surface-variant hover:text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed-dim focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded" href="academy.html">Academy</a></li>
+<li><a class="font-title-md text-title-md text-on-surface-variant hover:text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed-dim focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded" href="compliance.html">Compliance</a></li>
+<li><a class="font-title-md text-title-md text-on-surface-variant hover:text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed-dim focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded" href="contact.html">Contact</a></li>
+<li><a class="font-title-md text-title-md text-on-surface-variant hover:text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed-dim focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded" href="prototype.html">Prototype</a></li>
+</ul>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-highest/50 p-2 rounded-full transition-all duration-200">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-highest/50 p-2 rounded-full transition-all duration-200">settings</button>
+<button id="mobile-menu-btn" class="md:hidden material-symbols-outlined text-on-surface-variant hover:bg-surface-container-highest/50 p-2 rounded-full transition-all duration-200" aria-label="Toggle navigation menu" aria-expanded="false">menu</button>
+<div class="hidden md:flex gap-3">
+<button class="px-4 py-2 text-on-surface font-title-md active:scale-95 transition-transform">Log In</button>
+<button class="px-6 py-2 bg-primary-fixed-dim text-on-primary font-title-md rounded hover:bg-primary-container active:scale-95 transition-transform shadow-[0_0_15px_rgba(171,214,0,0.3)]">Get Started</button>
+</div>
+</div>
+</div>
+<!-- Mobile Navigation -->
+<div id="mobile-menu" class="md:hidden hidden border-t border-outline-variant/30 bg-surface/95 backdrop-blur-xl">
+<nav class="px-margin-desktop py-4" aria-label="Mobile navigation">
+<ul class="flex flex-col gap-1">
+<li><a class="block px-4 py-3 font-title-md text-title-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/30 rounded-lg transition-colors" href="index.html">Home</a></li>
+<li><a class="block px-4 py-3 font-title-md text-title-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/30 rounded-lg transition-colors" href="market.html">Market</a></li>
+<li><a class="block px-4 py-3 font-title-md text-title-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/30 rounded-lg transition-colors" href="Trading.html">Trade</a></li>
+<li><a class="block px-4 py-3 font-title-md text-title-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/30 rounded-lg transition-colors" href="wallet.html">Wallet</a></li>
+<li><a class="block px-4 py-3 font-title-md text-title-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/30 rounded-lg transition-colors" href="academy.html">Academy</a></li>
+<li><a class="block px-4 py-3 font-title-md text-title-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/30 rounded-lg transition-colors" href="compliance.html">Compliance</a></li>
+<li><a class="block px-4 py-3 font-title-md text-title-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/30 rounded-lg transition-colors" href="contact.html">Contact</a></li>
+<li><a class="block px-4 py-3 font-title-md text-title-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/30 rounded-lg transition-colors" href="prototype.html">Prototype</a></li>
+</ul>
+<div class="flex flex-col gap-2 mt-4 px-4 pt-4 border-t border-outline-variant/30">
+<button class="w-full px-4 py-2 text-on-surface font-title-md active:scale-95 transition-transform">Log In</button>
+<button class="w-full px-6 py-2 bg-primary-fixed-dim text-on-primary font-title-md rounded hover:bg-primary-container active:scale-95 transition-transform">Get Started</button>
+</div>
+</nav>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-[921px] flex flex-col items-center justify-center overflow-hidden px-gutter" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA0HXG03ilq1IQPRwahXqknBRpEJ72Ys-QiLclyfU4clxNWja4ovekUDc49dPHD63g197vidLsDBzsiAGc2baq7lnLAPgHC4ml0Kd8AroS-rtL3iTFTQevv0oGlYPVCTsu-moPxM03myW5_JmLkrheq85fnaMCsRxhbDxtn1Sv-mIv9jc4gQuKEcuRRg9F8mk1pMguxdX-_zzG-jw-PqHb2MCQa54MZ6-guQCGLDlGtHbbzQUz7zTcU'); background-size: cover; background-position: center;"><div class="absolute inset-0 bg-background/60 z-0"></div>
+<div class="relative z-10 text-center max-w-4xl">
+<span class="font-label-caps text-label-caps text-primary-fixed tracking-[0.2em] mb-4 block">PREMIUM INVESTMENT ECOSYSTEM</span>
+<h1 class="font-display-lg text-display-lg md:text-[80px] md:leading-[88px] text-primary mb-8">Traders and investors who like taking risks.</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-2xl mx-auto">Access 4600+ markets with enterprise-grade tools. Join 234 days of consecutive growth and secure your digital future today.</p>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+<button class="w-full sm:w-auto bg-primary-fixed text-on-primary-fixed px-10 py-4 rounded-lg font-title-md text-title-md font-bold neon-glow active:scale-95 transition-all">Start Trading</button>
+<button class="w-full sm:w-auto border border-secondary-fixed text-secondary-fixed px-10 py-4 rounded-lg font-title-md text-title-md font-bold hover:bg-secondary-fixed/10 active:scale-95 transition-all">Learn Trading</button>
+</div>
+</div>
+<!-- Price Ticker -->
+<div class="absolute bottom-0 left-0 w-full h-12 bg-surface-container-lowest/50 backdrop-blur-md border-t border-surface-variant overflow-hidden flex items-center">
+<div class="ticker-animate">
+<div class="flex items-center gap-12 px-6">
+<div class="flex items-center gap-3">
+<span class="font-label-caps text-on-surface-variant">BTC/USDT</span>
+<span class="font-data-mono text-primary-fixed">$68,432.10</span>
+<span class="font-data-mono text-tertiary-fixed-dim text-xs">+2.45%</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-caps text-on-surface-variant">ETH/USDT</span>
+<span class="font-data-mono text-primary-fixed">$3,521.80</span>
+<span class="font-data-mono text-tertiary-fixed-dim text-xs">+1.12%</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-caps text-on-surface-variant">BNB/USDT</span>
+<span class="font-data-mono text-primary-fixed">$589.45</span>
+<span class="font-data-mono text-error text-xs">-0.54%</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-caps text-on-surface-variant">SOL/USDT</span>
+<span class="font-data-mono text-primary-fixed">$142.12</span>
+<span class="font-data-mono text-tertiary-fixed-dim text-xs">+5.82%</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-caps text-on-surface-variant">ADA/USDT</span>
+<span class="font-data-mono text-primary-fixed">$0.45</span>
+<span class="font-data-mono text-tertiary-fixed-dim text-xs">+0.21%</span>
+</div>
+</div>
+<!-- Repeat for seamless scroll -->
+<div class="flex items-center gap-12 px-6">
+<div class="flex items-center gap-3">
+<span class="font-label-caps text-on-surface-variant">BTC/USDT</span>
+<span class="font-data-mono text-primary-fixed">$68,432.10</span>
+<span class="font-data-mono text-tertiary-fixed-dim text-xs">+2.45%</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-caps text-on-surface-variant">ETH/USDT</span>
+<span class="font-data-mono text-primary-fixed">$3,521.80</span>
+<span class="font-data-mono text-tertiary-fixed-dim text-xs">+1.12%</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-caps text-on-surface-variant">BNB/USDT</span>
+<span class="font-data-mono text-primary-fixed">$589.45</span>
+<span class="font-data-mono text-error text-xs">-0.54%</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Features Bento -->
+<section class="py-margin-desktop px-gutter max-w-container-max mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Exchange Card -->
+<div class="md:col-span-8 glass-card p-8 rounded-xl flex flex-col md:flex-row gap-8 items-center group cursor-pointer hover:border-primary-fixed/50 transition-colors">
+<div class="flex-1">
+<span class="font-label-caps text-primary-fixed mb-4 block">INSTANT TRADING</span>
+<h3 class="font-headline-lg text-headline-lg mb-4">Nexora Pro Exchange</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-6">Experience zero-latency execution with our proprietary order matching engine. Supports over 4600 trading pairs with deep liquidity.</p>
+<ul class="space-y-3">
+<li class="flex items-center gap-3 text-on-surface font-body-sm">
+<span class="material-symbols-outlined text-primary-fixed text-sm">check_circle</span> 0.1% Standard Fees
+                            </li>
+<li class="flex items-center gap-3 text-on-surface font-body-sm">
+<span class="material-symbols-outlined text-primary-fixed text-sm">check_circle</span> 100x Margin Potential
+                            </li>
+</ul>
+</div>
+<div class="w-full md:w-64 h-48 bg-surface-container-high rounded-lg overflow-hidden border border-surface-variant relative">
+<div class="absolute inset-0 bg-gradient-to-tr from-primary-fixed/20 to-transparent"></div>
+<div class="p-4 space-y-3">
+<div class="h-2 w-3/4 bg-surface-variant rounded"></div>
+<div class="h-2 w-1/2 bg-surface-variant rounded"></div>
+<div class="h-2 w-5/6 bg-surface-variant rounded"></div>
+<div class="h-10 w-full border border-primary-fixed/30 rounded mt-4"></div>
+</div>
+</div>
+</div>
+<!-- Wallet Card -->
+<div class="md:col-span-4 glass-card p-8 rounded-xl flex flex-col justify-between group cursor-pointer hover:border-primary-fixed/50 transition-colors">
+<div>
+<span class="material-symbols-outlined text-primary-fixed text-4xl mb-6">account_balance_wallet</span>
+<h3 class="font-headline-lg text-headline-lg mb-4">Nexora Secure Vault</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Cold-storage security by default. Multi-sig protection for institutional and retail assets alike.</p>
+</div>
+<div class="mt-8 pt-8 border-t border-surface-variant flex items-center justify-between">
+<span class="font-label-caps text-primary-fixed">EXPLORE NODES</span>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+<!-- Earn Card -->
+<div class="md:col-span-12 glass-card p-8 rounded-xl flex flex-col md:flex-row gap-8 items-center bg-gradient-to-r from-surface-container-low to-surface-container-highest/20">
+<div class="flex-1">
+<h3 class="font-headline-lg text-headline-lg mb-2">Nexora Earn</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-xl">Put your idle assets to work. Earn up to 18% APY on stablecoins and participate in global yield farming protocols directly from your dashboard.</p>
+</div>
+<div class="flex gap-4">
+<div class="text-center p-4 bg-surface-container rounded border border-surface-variant">
+<div class="font-data-mono text-xl text-primary-fixed">12.5%</div>
+<div class="font-label-caps text-[10px] text-on-surface-variant">USDT APY</div>
+</div>
+<div class="text-center p-4 bg-surface-container rounded border border-surface-variant">
+<div class="font-data-mono text-xl text-tertiary-fixed-dim">8.2%</div>
+<div class="font-label-caps text-[10px] text-on-surface-variant">ETH STAKING</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Investment Plans -->
+<section class="py-margin-desktop bg-surface-container-lowest">
+<div class="px-gutter max-w-container-max mx-auto text-center mb-16">
+<h2 class="font-display-lg text-headline-lg text-primary mb-4">Investment Tiers</h2>
+<p class="font-body-lg text-on-surface-variant max-w-2xl mx-auto">Select the plan that aligns with your risk appetite and capital growth objectives.</p>
+</div>
+<div class="px-gutter max-w-container-max mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Basic Plan -->
+<div class="bg-[#1A1D1E] border border-surface-variant rounded-xl overflow-hidden flex flex-col">
+<div class="p-6 text-center border-b border-surface-variant">
+<span class="font-label-caps text-on-surface-variant uppercase">Basic</span>
+</div>
+<div class="p-8 text-center flex-1">
+<div class="text-[48px] font-bold text-primary-fixed leading-tight">182%</div>
+<div class="font-body-sm text-on-surface-variant mt-2">After 1 Day $30</div>
+<div class="mt-8 space-y-4">
+<div class="flex justify-between font-data-mono text-xs border-b border-surface-variant pb-2">
+<span class="text-on-surface-variant">Min - Max</span>
+<span class="">$5000 - $5001</span>
+</div>
+<div class="flex justify-between font-data-mono text-xs border-b border-surface-variant pb-2">
+<span class="text-on-surface-variant">Percentage</span>
+<span class="">182%</span>
+</div>
+</div>
+</div>
+<div class="p-4">
+<button class="w-full py-3 bg-primary-container text-on-primary-container font-bold rounded-lg hover:brightness-110 active:scale-[0.98] transition-all uppercase text-xs tracking-widest">Calculate</button>
+</div>
+</div>
+<!-- VIP Plan -->
+<div class="bg-[#1A1D1E] border-2 border-primary-fixed rounded-xl overflow-hidden flex flex-col relative shadow-[0_0_20px_rgba(171,214,0,0.15)]">
+<div class="absolute top-2 right-2 bg-primary-fixed text-on-primary-fixed text-[10px] font-bold px-2 py-1 rounded">HOT</div>
+<div class="p-6 text-center border-b border-surface-variant">
+<span class="font-label-caps text-primary-fixed uppercase">Vip</span>
+</div>
+<div class="p-8 text-center flex-1">
+<div class="text-[48px] font-bold text-primary-fixed leading-tight">874%</div>
+<div class="font-body-sm text-on-surface-variant mt-2">After 7 Day $30</div>
+<div class="mt-8 space-y-4">
+<div class="flex justify-between font-data-mono text-xs border-b border-surface-variant pb-2">
+<span class="text-on-surface-variant">Min - Max</span>
+<span class="">$5000 - $5001</span>
+</div>
+<div class="flex justify-between font-data-mono text-xs border-b border-surface-variant pb-2">
+<span class="text-on-surface-variant">Percentage</span>
+<span class="">874%</span>
+</div>
+</div>
+</div>
+<div class="p-4">
+<button class="w-full py-3 bg-primary-container text-on-primary-container font-bold rounded-lg hover:brightness-110 active:scale-[0.98] transition-all uppercase text-xs tracking-widest">Calculate</button>
+</div>
+</div>
+<!-- Premium Plan -->
+<div class="bg-[#1A1D1E] border border-surface-variant rounded-xl overflow-hidden flex flex-col">
+<div class="p-6 text-center border-b border-surface-variant">
+<span class="font-label-caps text-on-surface-variant uppercase">Premium</span>
+</div>
+<div class="p-8 text-center flex-1">
+<div class="text-[48px] font-bold text-primary-fixed leading-tight">1747%</div>
+<div class="font-body-sm text-on-surface-variant mt-2">After 13 Day $30</div>
+<div class="mt-8 space-y-4">
+<div class="flex justify-between font-data-mono text-xs border-b border-surface-variant pb-2">
+<span class="text-on-surface-variant">Min - Max</span>
+<span class="">$5000 - $5001</span>
+</div>
+<div class="flex justify-between font-data-mono text-xs border-b border-surface-variant pb-2">
+<span class="text-on-surface-variant">Percentage</span>
+<span class="">1747%</span>
+</div>
+</div>
+</div>
+<div class="p-4">
+<button class="w-full py-3 bg-primary-container text-on-primary-container font-bold rounded-lg hover:brightness-110 active:scale-[0.98] transition-all uppercase text-xs tracking-widest">Calculate</button>
+</div>
+</div>
+<!-- Business Plan -->
+<div class="bg-[#1A1D1E] border border-surface-variant rounded-xl overflow-hidden flex flex-col">
+<div class="p-6 text-center border-b border-surface-variant">
+<span class="font-label-caps text-on-surface-variant uppercase">Business</span>
+</div>
+<div class="p-8 text-center flex-1">
+<div class="text-[48px] font-bold text-primary-fixed leading-tight">4000%</div>
+<div class="font-body-sm text-on-surface-variant mt-2">After 37 Day $2500</div>
+<div class="mt-8 space-y-4">
+<div class="flex justify-between font-data-mono text-xs border-b border-surface-variant pb-2">
+<span class="text-on-surface-variant">Min - Max</span>
+<span class="">$5000 - $5001</span>
+</div>
+<div class="flex justify-between font-data-mono text-xs border-b border-surface-variant pb-2">
+<span class="text-on-surface-variant">Percentage</span>
+<span class="">4000%</span>
+</div>
+</div>
+</div>
+<div class="p-4">
+<button class="w-full py-3 bg-primary-container text-on-primary-container font-bold rounded-lg hover:brightness-110 active:scale-[0.98] transition-all uppercase text-xs tracking-widest">Calculate</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Why Choose Us -->
+<section class="py-margin-desktop px-gutter max-w-container-max mx-auto overflow-hidden">
+<div class="flex flex-col lg:flex-row items-center gap-16">
+<div class="flex-1 order-2 lg:order-1">
+<h2 class="font-display-lg text-display-lg text-primary mb-8">Why Nexora Global?</h2>
+<div class="space-y-8">
+<div class="flex gap-6">
+<div class="w-12 h-12 shrink-0 rounded bg-primary-fixed/10 border border-primary-fixed/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-fixed">verified_user</span>
+</div>
+<div>
+<h4 class="font-headline-lg text-title-md mb-2">Licensed Provider</h4>
+<p class="font-body-sm text-on-surface-variant">Nexora is a fully licensed Digital Asset Service Provider (DASP) operating under strict regulatory frameworks to ensure capital safety.</p>
+</div>
+</div>
+<div class="flex gap-6">
+<div class="w-12 h-12 shrink-0 rounded bg-secondary-fixed/10 border border-secondary-fixed/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary-fixed">security</span>
+</div>
+<div>
+<h4 class="font-headline-lg text-title-md mb-2">Military-Grade Security</h4>
+<p class="font-body-sm text-on-surface-variant">Nexora is a fully licensed Digital Asset Service Provider (DASP) operating under strict regulatory frameworks to ensure capital safety.</p>
+</div>
+</div>
+<div class="flex gap-6">
+<div class="w-12 h-12 shrink-0 rounded bg-tertiary-fixed/10 border border-tertiary-fixed/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary-fixed-dim">public</span>
+</div>
+<div>
+<h4 class="font-headline-lg text-title-md mb-2">Global Liquidity</h4>
+<p class="font-body-sm text-on-surface-variant">Nexora is a fully licensed Digital Asset Service Provider (DASP) operating under strict regulatory frameworks to ensure capital safety.</p>
+</div>
+</div>
+</div>
+<div class="mt-12 p-6 glass-card rounded-xl border-l-4 border-l-primary-fixed flex items-center justify-between">
+<div>
+<p class="font-label-caps text-on-surface-variant">REGISTRATION NUMBER</p>
+<p class="font-data-mono text-xl text-primary-fixed">#123456789</p>
+</div>
+<button class="bg-surface-variant text-on-surface px-6 py-2 rounded font-body-sm hover:bg-surface-container-high transition-colors">Verify License</button>
+</div>
+</div>
+<div class="flex-1 order-1 lg:order-2 w-full">
+<div class="relative aspect-square w-full max-w-[500px] mx-auto">
+<div class="absolute inset-0 bg-primary-fixed/10 rounded-full blur-[120px]"></div>
+<img alt="A highly detailed and sophisticated 3D render of a futuristic robot head and shoulders with translucent glass panels showing intricate gold and neon green circuitry. The lighting is cinematic, casting sharp highlights and deep shadows, emphasizing the premium cybernetic design. The background is a dark, atmospheric tech lab with glowing data-stream holograms. The style is ultra-modern fintech meets cyberpunk." class="relative z-10 w-full h-full object-contain filter drop-shadow-[0_0_30px_rgba(171,214,0,0.3)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdg47IeWXNdph-9yiulnv5Fa5ebWYTgsitqro36dzyDrHJXtqgoxyXYjd_wrmcjgl2CKx3FwYz3NSsIuM5OBbBWColgKkQa4r69NrJiLc_Jf4re8n_pWt1NpgKabgBpJXl6Veo8a6Q42720QH8oT-9KbZQhnzh3cRqXGd2dyv0z4gn3qg1pstEK5pTs7QYKy2iktp-j1o9eV2dt8nkbVT_Lc5geMkfh3KKHmUhvyTOAHJUTHOFRu9T">
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-margin-desktop px-gutter">
+<div class="max-w-container-max mx-auto glass-card rounded-2xl p-12 text-center relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary-fixed to-transparent"></div>
+<h2 class="font-display-lg text-headline-lg md:text-display-lg mb-6">Ready to scale your capital?</h2>
+<p class="font-body-lg text-on-surface-variant mb-10 max-w-xl mx-auto">Join over 150,000 professional traders worldwide who rely on Nexora for their digital asset management.</p>
+<div class="flex flex-col sm:flex-row justify-center gap-4">
+<button class="bg-primary-fixed text-on-primary-fixed px-12 py-4 rounded-lg font-bold text-title-md hover:brightness-110 transition-all">Create Free Account</button>
+<button class="bg-surface-container-highest text-on-surface px-12 py-4 rounded-lg font-bold text-title-md hover:bg-surface-variant transition-all">View API Docs</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-margin-desktop px-gutter flex flex-col md:flex-row justify-between items-start gap-gutter max-w-container-max mx-auto border-t border-surface-variant bg-surface-container-lowest">
+<div class="flex flex-col gap-4">
+<span class="font-display-lg text-title-md text-primary-fixed">Nexora</span>
+<p class="max-w-xs font-body-sm text-body-sm text-on-surface-variant">© 2024 Nexora Global. Licensed Digital Asset Provider. Trading carries high risk.</p>
+<div class="flex gap-4 mt-2">
+<a href="#" class="text-on-surface-variant hover:text-primary-fixed cursor-pointer transition-colors"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg></a>
+<a href="#" class="text-on-surface-variant hover:text-primary-fixed cursor-pointer transition-colors"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+<a href="#" class="text-on-surface-variant hover:text-primary-fixed cursor-pointer transition-colors"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+<a href="#" class="text-on-surface-variant hover:text-primary-fixed cursor-pointer transition-colors"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-xs mt-4">Made By: <a href="https://sites.google.com/view/craft-ideas-studio/home" target="_blank" rel="noopener noreferrer" class="text-primary-fixed hover:text-primary-fixed-dim transition-colors">Craft Idea's Studio</a></p>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-12">
+<div class="flex flex-col gap-3">
+<span class="font-label-caps text-on-surface mb-2">Products</span>
+<a class="font-body-sm text-on-surface-variant hover:text-primary-fixed transition-all" href="#">Markets</a>
+<a class="font-body-sm text-on-surface-variant hover:text-primary-fixed transition-all" href="#">Spot Trading</a>
+<a class="font-body-sm text-on-surface-variant hover:text-primary-fixed transition-all" href="#">Derivatives</a>
+</div>
+<div class="flex flex-col gap-3">
+<span class="font-label-caps text-on-surface mb-2">Company</span>
+<a class="font-body-sm text-on-surface-variant hover:text-primary-fixed transition-all" href="#">Institutional</a>
+<a class="font-body-sm text-on-surface-variant hover:text-primary-fixed transition-all" href="#">Security</a>
+<a class="font-body-sm text-on-surface-variant hover:text-primary-fixed transition-all" href="#">Privacy Policy</a>
+</div>
+<div class="flex flex-col gap-3">
+<span class="font-label-caps text-on-surface mb-2">Support</span>
+<a class="font-body-sm text-on-surface-variant hover:text-primary-fixed transition-all" href="#">API Docs</a>
+<a class="font-body-sm text-on-surface-variant hover:text-primary-fixed transition-all" href="#">Help Center</a>
+<a class="font-body-sm text-on-surface-variant hover:text-primary-fixed transition-all" href="#">Terms of Service</a>
+</div>
+</div>
+</footer>
+<script>
+        // Simple parallax effect for shader background
+        window.addEventListener('scroll', () => {
+            const shader = document.querySelector('webgl-shader');
+            const scrolled = window.pageYOffset;
+            if (shader) {
+                shader.style.transform = `translateY(${scrolled * 0.3}px)`;
+            }
+        });
+
+        // Interactive hover states for pricing cards
+        const cards = document.querySelectorAll('.bg-[#1A1D1E]');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                if (!card.classList.contains('border-primary-fixed')) {
+                    card.style.borderColor = 'rgba(171, 214, 0, 0.3)';
+                }
+            });
+            card.addEventListener('mouseleave', () => {
+                if (!card.classList.contains('border-primary-fixed')) {
+                    card.style.borderColor = '';
+                }
+            });
+        });
+    </script>
+
+
+<script>
+document.addEventListener('DOMContentLoaded',function(){var e=document.getElementById('mobile-menu-btn'),t=document.getElementById('mobile-menu');if(e&&t)e.addEventListener('click',function(){t.classList.toggle('hidden'),'true'===e.getAttribute('aria-expanded')?e.setAttribute('aria-expanded','false'):e.setAttribute('aria-expanded','true'),e.textContent='menu'===e.textContent?'close':'menu'})});
+</script>
+</body>
+
+</html>

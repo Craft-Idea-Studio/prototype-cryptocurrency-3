@@ -1,0 +1,578 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Nexora | Professional Trading Terminal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Hanken+Grotesk:wght@600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Load Tailwind Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-primary-fixed": "#161e00",
+                "surface-tint": "#abd600",
+                "surface-variant": "#333536",
+                "background": "#0A0C0D",
+                "error-container": "#93000a",
+                "surface-bright": "#38393a",
+                "inverse-surface": "#e2e2e3",
+                "on-tertiary-fixed": "#00210e",
+                "on-tertiary-fixed-variant": "#00522c",
+                "on-background": "#e2e2e3",
+                "outline-variant": "#444933",
+                "surface": "#121415",
+                "primary": "#ffffff",
+                "surface-container-highest": "#333536",
+                "surface-container-lowest": "#0c0e0f",
+                "surface-container-low": "#1a1c1d",
+                "surface-container": "#1e2021",
+                "tertiary": "#ffffff",
+                "inverse-on-surface": "#2f3132",
+                "on-primary-fixed-variant": "#3c4d00",
+                "tertiary-fixed": "#5bffa1",
+                "primary-fixed-dim": "#abd600",
+                "on-secondary": "#3a3000",
+                "surface-container-high": "#282a2b",
+                "outline": "#8e9379",
+                "on-error": "#690005",
+                "on-secondary-container": "#725f00",
+                "on-surface-variant": "#c4c9ac",
+                "primary-container": "#abd600",
+                "surface-dim": "#121415",
+                "tertiary-fixed-dim": "#00e383",
+                "secondary-container": "#ffdb3c",
+                "on-tertiary": "#00391d",
+                "on-secondary-fixed-variant": "#544600",
+                "inverse-primary": "#506600",
+                "error": "#ffb4ab",
+                "secondary-fixed-dim": "#e9c400",
+                "on-tertiary-container": "#007440",
+                "tertiary-container": "#5bffa1",
+                "secondary": "#fff9ef",
+                "on-primary": "#283500",
+                "on-primary-container": "#556d00",
+                "secondary-fixed": "#ffe16d",
+                "on-secondary-fixed": "#221b00",
+                "primary-fixed": "#abd600",
+                "on-surface": "#e2e2e3",
+                "on-error-container": "#ffdad6"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "spacing": {
+                "unit": "4px",
+                "container-max": "1440px",
+                "gutter": "16px",
+                "margin-mobile": "16px",
+                "margin-desktop": "32px"
+            },
+            "fontFamily": {
+                "body-lg": ["Inter"],
+                "body-sm": ["Inter"],
+                "display-lg": ["Hanken Grotesk"],
+                "headline-lg-mobile": ["Hanken Grotesk"],
+                "title-md": ["Inter"],
+                "headline-lg": ["Hanken Grotesk"],
+                "label-caps": ["JetBrains Mono"],
+                "data-mono": ["JetBrains Mono"]
+            },
+            "fontSize": {
+                "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "500"}],
+                "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "500"}],
+                "data-mono": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body {
+            background-color: #0A0C0D;
+            color: #e2e2e3;
+            overflow-x: hidden;
+            overflow-y: auto;
+            min-height: 100vh;
+        }
+        .trading-grid {
+            display: grid;
+            grid-template-columns: 280px 1fr 320px;
+            grid-template-rows: auto 1fr 240px;
+            height: calc(100vh - 64px);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #121415;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #333536;
+        }
+        .glass-panel {
+            background: rgba(26, 29, 30, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid #2C3032;
+        }
+        .order-depth-bid {
+            background: linear-gradient(to left, rgba(171, 214, 0, 0.15) var(--depth), transparent var(--depth));
+        }
+        .order-depth-ask {
+            background: linear-gradient(to left, rgba(255, 180, 171, 0.15) var(--depth), transparent var(--depth));
+        }
+        .glow-green { box-shadow: 0 0 12px rgba(171, 214, 0, 0.2); }
+        .glow-red { box-shadow: 0 0 12px rgba(255, 180, 171, 0.2); }
+        .tab-active { border-bottom: 2px solid #abd600; color: #abd600; }
+    </style>
+</head>
+<body class="bg-background text-on-background selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<header class="w-full sticky top-0 z-50 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/30 shadow-[0_0_20px_rgba(171,214,0,0.05)] h-16">
+<div class="flex justify-between items-center px-margin-desktop w-full max-w-container-max mx-auto h-full">
+<div class="flex items-center gap-8">
+<span class="font-headline-lg text-headline-lg font-bold text-primary-fixed-dim tracking-tight">Nexora</span>
+<nav class="hidden md:block" aria-label="Main navigation">
+<ul class="flex gap-6 items-center">
+<li><a class="font-title-md text-title-md text-on-surface-variant hover:text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed-dim focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded" href="index.html">Home</a></li>
+<li><a class="font-title-md text-title-md text-on-surface-variant hover:text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed-dim focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded" href="market.html">Market</a></li>
+<li><a class="font-title-md text-title-md text-primary-fixed-dim border-b-2 border-primary-fixed-dim pb-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed-dim focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded" href="Trading.html">Trade</a></li>
+<li><a class="font-title-md text-title-md text-on-surface-variant hover:text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed-dim focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded" href="wallet.html">Wallet</a></li>
+<li><a class="font-title-md text-title-md text-on-surface-variant hover:text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed-dim focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded" href="academy.html">Academy</a></li>
+<li><a class="font-title-md text-title-md text-on-surface-variant hover:text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed-dim focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded" href="compliance.html">Compliance</a></li>
+<li><a class="font-title-md text-title-md text-on-surface-variant hover:text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed-dim focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded" href="contact.html">Contact</a></li>
+<li><a class="font-title-md text-title-md text-on-surface-variant hover:text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-fixed-dim focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded" href="prototype.html">Prototype</a></li>
+</ul>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-highest/50 p-2 rounded-full transition-all duration-200">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-highest/50 p-2 rounded-full transition-all duration-200">settings</button>
+<button id="mobile-menu-btn" class="md:hidden material-symbols-outlined text-on-surface-variant hover:bg-surface-container-highest/50 p-2 rounded-full transition-all duration-200" aria-label="Toggle navigation menu" aria-expanded="false">menu</button>
+<div class="hidden md:flex gap-3">
+<button class="px-4 py-2 text-on-surface font-title-md active:scale-95 transition-transform">Log In</button>
+<button class="px-6 py-2 bg-primary-fixed-dim text-on-primary font-title-md rounded hover:bg-primary-container active:scale-95 transition-transform shadow-[0_0_15px_rgba(171,214,0,0.3)]">Get Started</button>
+</div>
+</div>
+</div>
+<!-- Mobile Navigation -->
+<div id="mobile-menu" class="md:hidden hidden border-t border-outline-variant/30 bg-surface/95 backdrop-blur-xl">
+<nav class="px-margin-desktop py-4" aria-label="Mobile navigation">
+<ul class="flex flex-col gap-1">
+<li><a class="block px-4 py-3 font-title-md text-title-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/30 rounded-lg transition-colors" href="index.html">Home</a></li>
+<li><a class="block px-4 py-3 font-title-md text-title-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/30 rounded-lg transition-colors" href="market.html">Market</a></li>
+<li><a class="block px-4 py-3 font-title-md text-title-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/30 rounded-lg transition-colors" href="Trading.html">Trade</a></li>
+<li><a class="block px-4 py-3 font-title-md text-title-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/30 rounded-lg transition-colors" href="wallet.html">Wallet</a></li>
+<li><a class="block px-4 py-3 font-title-md text-title-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/30 rounded-lg transition-colors" href="academy.html">Academy</a></li>
+<li><a class="block px-4 py-3 font-title-md text-title-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/30 rounded-lg transition-colors" href="compliance.html">Compliance</a></li>
+<li><a class="block px-4 py-3 font-title-md text-title-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/30 rounded-lg transition-colors" href="contact.html">Contact</a></li>
+<li><a class="block px-4 py-3 font-title-md text-title-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/30 rounded-lg transition-colors" href="prototype.html">Prototype</a></li>
+</ul>
+<div class="flex flex-col gap-2 mt-4 px-4 pt-4 border-t border-outline-variant/30">
+<button class="w-full px-4 py-2 text-on-surface font-title-md active:scale-95 transition-transform">Log In</button>
+<button class="w-full px-6 py-2 bg-primary-fixed-dim text-on-primary font-title-md rounded hover:bg-primary-container active:scale-95 transition-transform">Get Started</button>
+</div>
+</nav>
+</div>
+</header>
+<main class="trading-grid">
+<!-- Left Sidebar: Order Book -->
+<aside class="glass-panel border-r flex flex-col h-full">
+<div class="p-3 border-b border-surface-variant flex justify-between items-center bg-surface-container-low">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Order Book</span>
+<div class="flex gap-2">
+<span class="material-symbols-outlined text-sm text-primary-fixed">stat_0</span>
+<span class="material-symbols-outlined text-sm text-on-surface-variant">expand_more</span>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar">
+<!-- Asks (Sells) -->
+<div class="p-2 space-y-0.5">
+<div class="grid grid-cols-3 text-[10px] font-label-caps text-on-surface-variant pb-2 px-1">
+<span class="">Price(USDT)</span>
+<span class="text-right">Amount(BTC)</span>
+<span class="text-right">Total</span>
+</div>
+<!-- Mock Asks -->
+<div class="grid grid-cols-3 text-xs font-data-mono py-0.5 px-1 order-depth-ask" style="--depth: 45%">
+<span class="text-error">64,281.50</span>
+<span class="text-right">0.0241</span>
+<span class="text-right text-on-surface-variant">1.55k</span>
+</div>
+<div class="grid grid-cols-3 text-xs font-data-mono py-0.5 px-1 order-depth-ask" style="--depth: 82%; opacity: 1; transition: opacity 0.2s;">
+<span class="text-error">64,280.90</span>
+<span class="text-right">0.8920</span>
+<span class="text-right text-on-surface-variant">57.3k</span>
+</div>
+<div class="grid grid-cols-3 text-xs font-data-mono py-0.5 px-1 order-depth-ask" style="--depth: 12%">
+<span class="text-error">64,279.10</span>
+<span class="text-right">0.1102</span>
+<span class="text-right text-on-surface-variant">7.08k</span>
+</div>
+<div class="grid grid-cols-3 text-xs font-data-mono py-0.5 px-1 order-depth-ask" style="--depth: 35%">
+<span class="text-error">64,278.40</span>
+<span class="text-right">0.4500</span>
+<span class="text-right text-on-surface-variant">28.9k</span>
+</div>
+</div>
+<!-- Spread -->
+<div class="my-2 py-2 px-3 bg-surface-container-high border-y border-surface-variant">
+<div class="flex justify-between items-center">
+<span class="text-headline-lg font-headline-lg">64274.55</span>
+<span class="text-xs font-data-mono text-on-surface-variant">$64,274.01</span>
+</div>
+<div class="flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-xs text-primary-fixed">trending_up</span>
+<span class="text-[10px] font-label-caps text-primary-fixed">+2.45% Today</span>
+</div>
+</div>
+<!-- Bids (Buys) -->
+<div class="p-2 space-y-0.5">
+<div class="grid grid-cols-3 text-xs font-data-mono py-0.5 px-1 order-depth-bid" style="--depth: 65%">
+<span class="text-primary-fixed">64,274.90</span>
+<span class="text-right">0.2312</span>
+<span class="text-right text-on-surface-variant">14.8k</span>
+</div>
+<div class="grid grid-cols-3 text-xs font-data-mono py-0.5 px-1 order-depth-bid" style="--depth: 25%; opacity: 1; transition: opacity 0.2s;">
+<span class="text-primary-fixed">64,273.10</span>
+<span class="text-right">1.4501</span>
+<span class="text-right text-on-surface-variant">93.2k</span>
+</div>
+<div class="grid grid-cols-3 text-xs font-data-mono py-0.5 px-1 order-depth-bid" style="--depth: 55%">
+<span class="text-primary-fixed">64,272.50</span>
+<span class="text-right">0.0500</span>
+<span class="text-right text-on-surface-variant">3.21k</span>
+</div>
+<div class="grid grid-cols-3 text-xs font-data-mono py-0.5 px-1 order-depth-bid" style="--depth: 90%">
+<span class="text-primary-fixed">64,271.80</span>
+<span class="text-right">2.1102</span>
+<span class="text-right text-on-surface-variant">135k</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Center Section: Chart -->
+<section class="flex flex-col h-full bg-background relative overflow-hidden">
+<!-- Asset Header -->
+<div class="p-4 flex items-center justify-between border-b border-surface-variant bg-surface-container-lowest/50 backdrop-blur-md">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container">currency_bitcoin</span>
+</div>
+<h1 class="font-headline-lg text-title-md">BTC/USDT</h1>
+</div>
+<div class="h-8 w-px bg-surface-variant"></div>
+<div>
+<div class="text-[10px] text-on-surface-variant font-label-caps uppercase">24h Change</div>
+<div class="text-sm font-data-mono text-primary-fixed">+1,452.20 (2.41%)</div>
+</div>
+<div>
+<div class="text-[10px] text-on-surface-variant font-label-caps uppercase">24h High</div>
+<div class="text-sm font-data-mono text-on-surface">65,120.00</div>
+</div>
+<div>
+<div class="text-[10px] text-on-surface-variant font-label-caps uppercase">24h Volume</div>
+<div class="text-sm font-data-mono text-on-surface">124.5M USDT</div>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="p-1 px-2 text-xs rounded border border-surface-variant bg-surface-container-high hover:border-primary-fixed transition-colors">1m</button>
+<button class="p-1 px-2 text-xs rounded border border-primary-fixed text-primary-fixed bg-primary-container/10">15m</button>
+<button class="p-1 px-2 text-xs rounded border border-surface-variant bg-surface-container-high">1h</button>
+<button class="p-1 px-2 text-xs rounded border border-surface-variant bg-surface-container-high">4h</button>
+<button class="p-1 px-2 text-xs rounded border border-surface-variant bg-surface-container-high">1d</button>
+</div>
+</div>
+<!-- Chart Canvas Placeholder -->
+<div class="flex-1 relative bg-surface-container-lowest">
+<div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#abd600 1px, transparent 1px); background-size: 40px 40px;"></div>
+<!-- Mock Chart using a Shader/Animation placeholder if available, otherwise CSS mock -->
+<div class="absolute inset-0 p-8 flex flex-col justify-end">
+<div class="w-full h-full border-l border-b border-surface-variant relative flex items-end">
+<!-- Simplified SVG Chart Path Mock -->
+<svg class="w-full h-full" viewBox="0 0 1000 400" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="chart-fill-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#abd600" stop-opacity="0.2"></stop>
+      <stop offset="100%" stop-color="#abd600" stop-opacity="0"></stop>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"></feGaussianBlur>
+      <feMerge>
+        <feMergeNode in="coloredBlur"></feMergeNode>
+        <feMergeNode in="SourceGraphic"></feMergeNode>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Grid Lines -->
+  <g stroke="#333536" stroke-width="0.5" stroke-dasharray="4,4">
+    <line x1="0" y1="50" x2="1000" y2="50"></line>
+    <line x1="0" y1="150" x2="1000" y2="150"></line>
+    <line x1="0" y1="250" x2="1000" y2="250"></line>
+    <line x1="0" y1="350" x2="1000" y2="350"></line>
+    <line x1="200" y1="0" x2="200" y2="400"></line>
+    <line x1="400" y1="0" x2="400" y2="400"></line>
+    <line x1="600" y1="0" x2="600" y2="400"></line>
+    <line x1="800" y1="0" x2="800" y2="400"></line>
+  </g>
+
+  <!-- Axis Labels -->
+  <g font-family="JetBrains Mono" font-size="10" fill="#c4c9ac" opacity="0.5">
+    <text x="950" y="45">65.5k</text>
+    <text x="950" y="145">64.8k</text>
+    <text x="950" y="245">64.1k</text>
+    <text x="950" y="345">63.4k</text>
+    <text x="190" y="390">12:00</text>
+    <text x="390" y="390">13:00</text>
+    <text x="590" y="390">14:00</text>
+    <text x="790" y="390">15:00</text>
+  </g>
+
+  <!-- Volume Bars -->
+  <g opacity="0.3">
+    <rect x="50" y="350" width="10" height="50" fill="#abd600"></rect>
+    <rect x="70" y="320" width="10" height="80" fill="#abd600"></rect>
+    <rect x="90" y="340" width="10" height="60" fill="#ffb4ab"></rect>
+    <rect x="110" y="300" width="10" height="100" fill="#abd600"></rect>
+    <rect x="850" y="330" width="10" height="70" fill="#abd600"></rect>
+    <rect x="870" y="310" width="10" height="90" fill="#abd600"></rect>
+    <rect x="890" y="280" width="10" height="120" fill="#abd600"></rect>
+  </g>
+
+  <!-- Price Line Area Fill -->
+  <path d="M0,320 L100,300 L200,340 L300,280 L400,260 L500,290 L600,210 L700,230 L800,150 L900,180 L1000,80 L1000,400 L0,400 Z" fill="url(#chart-fill-gradient)"></path>
+
+  <!-- Price Line -->
+  <path d="M0,320 L100,300 L200,340 L300,280 L400,260 L500,290 L600,210 L700,230 L800,150 L900,180 L1000,80" fill="none" stroke="#abd600" stroke-width="2.5" filter="url(#glow)"></path>
+
+  <!-- Current Price Marker -->
+  <circle cx="1000" cy="80" r="4" fill="#abd600"></circle>
+  <line x1="0" y1="80" x2="1000" y2="80" stroke="#abd600" stroke-width="1" stroke-dasharray="2,2" opacity="0.5"></line>
+  
+  <!-- Crosshair Mock -->
+  <line x1="800" y1="0" x2="800" y2="400" stroke="#ffffff" stroke-width="0.5" opacity="0.2"></line>
+  <line x1="0" y1="150" x2="1000" y2="150" stroke="#ffffff" stroke-width="0.5" opacity="0.2"></line>
+</svg>
+<!-- Floating Data Tooltip -->
+<div class="absolute top-1/4 right-1/4 glass-panel p-3 rounded-lg border border-primary-fixed/30 glow-green">
+<div class="text-[10px] font-label-caps text-on-surface-variant">Price Activity</div>
+<div class="text-lg font-data-mono text-primary-fixed">64,275.20</div>
+<div class="text-[10px] text-primary-fixed opacity-70">Vol: 14.5 BTC</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Sidebar: Trade Panel -->
+<aside class="glass-panel border-l flex flex-col h-full">
+<div class="flex border-b border-surface-variant">
+<button class="flex-1 py-3 text-[10px] font-label-caps uppercase tracking-wider tab-active">Limit</button>
+<button class="flex-1 py-3 text-[10px] font-label-caps uppercase tracking-wider text-on-surface-variant hover:text-on-surface">Market</button>
+<button class="flex-1 py-3 text-[10px] font-label-caps uppercase tracking-wider text-on-surface-variant hover:text-on-surface">Stop</button>
+</div>
+<div class="p-4 flex-1 overflow-y-auto custom-scrollbar">
+<!-- Balance Info -->
+<div class="mb-6 flex justify-between items-center text-xs">
+<span class="text-on-surface-variant">Available Balance</span>
+<span class="text-on-surface font-medium">12,450.00 USDT</span>
+</div>
+<!-- Input Groups -->
+<div class="space-y-4">
+<div class="space-y-1.5">
+<label class="text-[10px] font-label-caps text-on-surface-variant uppercase">Price</label>
+<div class="relative group">
+<input class="w-full bg-surface-container-lowest border border-surface-variant rounded p-3 text-sm font-data-mono text-primary-fixed focus:border-primary-fixed focus:ring-1 focus:ring-primary-fixed/20 transition-all outline-none" type="text" value="64275.20">
+<span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-on-surface-variant">USDT</span>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="text-[10px] font-label-caps text-on-surface-variant uppercase">Amount</label>
+<div class="relative group">
+<input class="w-full bg-surface-container-lowest border border-surface-variant rounded p-3 text-sm font-data-mono focus:border-primary-fixed focus:ring-1 focus:ring-primary-fixed/20 transition-all outline-none" placeholder="0.00" type="text">
+<span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-on-surface-variant">BTC</span>
+</div>
+</div>
+<!-- Percentage Selectors -->
+<div class="grid grid-cols-4 gap-2">
+<button class="py-1 text-[10px] rounded border border-surface-variant text-on-surface-variant hover:border-primary-fixed hover:text-primary-fixed transition-colors">25%</button>
+<button class="py-1 text-[10px] rounded border border-surface-variant text-on-surface-variant hover:border-primary-fixed hover:text-primary-fixed transition-colors">50%</button>
+<button class="py-1 text-[10px] rounded border border-surface-variant text-on-surface-variant hover:border-primary-fixed hover:text-primary-fixed transition-colors">75%</button>
+<button class="py-1 text-[10px] rounded border border-surface-variant text-on-surface-variant hover:border-primary-fixed hover:text-primary-fixed transition-colors">Max</button>
+</div>
+<div class="space-y-1.5 pt-2">
+<div class="flex justify-between text-xs text-on-surface-variant mb-1">
+<span class="">Total</span>
+<span class="">≈ 0.00 USDT</span>
+</div>
+<div class="h-1 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary-fixed w-0 transition-all duration-500"></div>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="mt-8 space-y-4">
+<button class="w-full py-4 rounded-xl bg-primary-container text-on-primary-container font-headline-lg text-title-md glow-green hover:opacity-90 active:scale-95 transition-all uppercase tracking-widest">Buy BTC</button>
+<button class="w-full py-4 rounded-xl bg-error text-on-error font-headline-lg text-title-md glow-red hover:opacity-90 active:scale-95 transition-all uppercase tracking-widest">Sell BTC</button>
+</div>
+<div class="mt-8 p-3 border border-surface-variant rounded bg-surface-container-low">
+<div class="text-[10px] font-label-caps text-on-surface-variant uppercase mb-2">Order Summary</div>
+<div class="space-y-1.5 text-xs">
+<div class="flex justify-between">
+<span class="text-on-surface-variant">Fee (0.1%)</span>
+<span class="text-on-surface">0.00 USDT</span>
+</div>
+<div class="flex justify-between">
+<span class="text-on-surface-variant">Margin Ratio</span>
+<span class="text-primary-fixed">N/A</span>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Bottom Panel: Activity -->
+<div class="col-span-3 glass-panel border-t overflow-hidden flex flex-col">
+<div class="flex border-b border-surface-variant px-gutter bg-surface-container-low">
+<button class="py-3 px-6 text-xs font-label-caps uppercase tab-active">Open Orders (4)</button>
+<button class="py-3 px-6 text-xs font-label-caps uppercase text-on-surface-variant hover:text-on-surface">Position History</button>
+<button class="py-3 px-6 text-xs font-label-caps uppercase text-on-surface-variant hover:text-on-surface">Trade History</button>
+<button class="py-3 px-6 text-xs font-label-caps uppercase text-on-surface-variant hover:text-on-surface">Assets</button>
+<div class="flex-1"></div>
+<button class="py-3 px-2 text-xs text-primary-fixed hover:underline">Cancel All</button>
+</div>
+<div class="flex-1 overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-highest/30 sticky top-0">
+<tr class="text-[10px] font-label-caps text-on-surface-variant uppercase border-b border-surface-variant">
+<th class="py-2 px-6">Time</th>
+<th class="py-2 px-6">Symbol</th>
+<th class="py-2 px-6">Type</th>
+<th class="py-2 px-6">Side</th>
+<th class="py-2 px-6">Price</th>
+<th class="py-2 px-6">Amount</th>
+<th class="py-2 px-6">Filled</th>
+<th class="py-2 px-6 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="text-xs font-data-mono text-on-surface">
+<tr class="border-b border-surface-variant/50 hover:bg-surface-variant/10 transition-colors">
+<td class="py-3 px-6 text-on-surface-variant">2024-05-20 14:22:15</td>
+<td class="py-3 px-6 font-bold">BTC/USDT</td>
+<td class="py-3 px-6">Limit</td>
+<td class="py-3 px-6 text-primary-fixed">Buy</td>
+<td class="py-3 px-6">63,850.00</td>
+<td class="py-3 px-6">0.250000</td>
+<td class="py-3 px-6">0%</td>
+<td class="py-3 px-6 text-right">
+<button class="text-error-container hover:text-error transition-colors">Cancel</button>
+</td>
+</tr>
+<tr class="border-b border-surface-variant/50 hover:bg-surface-variant/10 transition-colors">
+<td class="py-3 px-6 text-on-surface-variant">2024-05-20 12:05:01</td>
+<td class="py-3 px-6 font-bold">ETH/USDT</td>
+<td class="py-3 px-6">Limit</td>
+<td class="py-3 px-6 text-error">Sell</td>
+<td class="py-3 px-6">3,420.50</td>
+<td class="py-3 px-6">5.000000</td>
+<td class="py-3 px-6">15%</td>
+<td class="py-3 px-6 text-right">
+<button class="text-error-container hover:text-error transition-colors">Cancel</button>
+</td>
+</tr>
+<!-- More Mock Rows -->
+<tr class="border-b border-surface-variant/50 hover:bg-surface-variant/10 transition-colors">
+<td class="py-3 px-6 text-on-surface-variant">2024-05-20 11:45:30</td>
+<td class="py-3 px-6 font-bold">SOL/USDT</td>
+<td class="py-3 px-6">Market</td>
+<td class="py-3 px-6 text-primary-fixed">Buy</td>
+<td class="py-3 px-6">172.45</td>
+<td class="py-3 px-6">45.0000</td>
+<td class="py-3 px-6">100%</td>
+<td class="py-3 px-6 text-right">
+<span class="text-on-surface-variant/50">Completed</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-margin-desktop px-gutter flex flex-col md:flex-row justify-between items-start gap-gutter max-w-container-max mx-auto border-t border-surface-variant bg-surface-container-lowest">
+<div class="flex flex-col gap-4">
+<span class="font-display-lg text-title-md text-primary-fixed">Nexora</span>
+<p class="max-w-xs font-body-sm text-body-sm text-on-surface-variant">© 2024 Nexora Global. Licensed Digital Asset Provider. Trading carries high risk.</p>
+<div class="flex gap-4 mt-2">
+<a href="#" class="text-on-surface-variant hover:text-primary-fixed cursor-pointer transition-colors"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg></a>
+<a href="#" class="text-on-surface-variant hover:text-primary-fixed cursor-pointer transition-colors"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+<a href="#" class="text-on-surface-variant hover:text-primary-fixed cursor-pointer transition-colors"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+<a href="#" class="text-on-surface-variant hover:text-primary-fixed cursor-pointer transition-colors"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-xs mt-4">Made By: <a href="https://sites.google.com/view/craft-ideas-studio/home" target="_blank" rel="noopener noreferrer" class="text-primary-fixed hover:text-primary-fixed-dim transition-colors">Craft Idea's Studio</a></p>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-12">
+<div class="flex flex-col gap-3">
+<span class="font-label-caps text-on-surface mb-2">Products</span>
+<a class="font-body-sm text-on-surface-variant hover:text-primary-fixed transition-all" href="#">Markets</a>
+<a class="font-body-sm text-on-surface-variant hover:text-primary-fixed transition-all" href="#">Spot Trading</a>
+<a class="font-body-sm text-on-surface-variant hover:text-primary-fixed transition-all" href="#">Derivatives</a>
+</div>
+<div class="flex flex-col gap-3">
+<span class="font-label-caps text-on-surface mb-2">Company</span>
+<a class="font-body-sm text-on-surface-variant hover:text-primary-fixed transition-all" href="#">Institutional</a>
+<a class="font-body-sm text-on-surface-variant hover:text-primary-fixed transition-all" href="#">Security</a>
+<a class="font-body-sm text-on-surface-variant hover:text-primary-fixed transition-all" href="#">Privacy Policy</a>
+</div>
+<div class="flex flex-col gap-3">
+<span class="font-label-caps text-on-surface mb-2">Support</span>
+<a class="font-body-sm text-on-surface-variant hover:text-primary-fixed transition-all" href="#">API Docs</a>
+<a class="font-body-sm text-on-surface-variant hover:text-primary-fixed transition-all" href="#">Help Center</a>
+<a class="font-body-sm text-on-surface-variant hover:text-primary-fixed transition-all" href="#">Terms of Service</a>
+</div>
+</div>
+</footer>
+<!-- Contextual FAB - suppressed as per mandate for Details/Terminal screens -->
+<script>
+        // Simple micro-interaction for depth visual
+        document.querySelectorAll('.order-depth-bid, .order-depth-ask').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                el.style.opacity = '0.8';
+                el.style.transition = 'opacity 0.2s';
+            });
+            el.addEventListener('mouseleave', () => {
+                el.style.opacity = '1';
+            });
+        });
+
+        // Price flicker simulation
+        setInterval(() => {
+            const priceEl = document.querySelector('.text-headline-lg');
+            if (priceEl) {
+                const currentPrice = 64275.20;
+                const change = (Math.random() - 0.5) * 10;
+                const newPrice = (currentPrice + change).toFixed(2);
+                priceEl.innerText = newPrice;
+                priceEl.classList.add(change > 0 ? 'text-primary-fixed' : 'text-error');
+                setTimeout(() => {
+                    priceEl.classList.remove('text-primary-fixed', 'text-error');
+                }, 500);
+            }
+        }, 3000);
+    </script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){var e=document.getElementById('mobile-menu-btn'),t=document.getElementById('mobile-menu');if(e&&t)e.addEventListener('click',function(){t.classList.toggle('hidden'),'true'===e.getAttribute('aria-expanded')?e.setAttribute('aria-expanded','false'):e.setAttribute('aria-expanded','true'),e.textContent='menu'===e.textContent?'close':'menu'})});
+</script>
+
+</body></html>
